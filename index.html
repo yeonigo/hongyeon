@@ -179,7 +179,7 @@ dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-
     <section class="in">
       <h2>빈 종이가 막막하다면<br><b>틀에서 시작하세요</b></h2>
       <div class="tpls" id="tpls"></div>
-      <div class="orw"><p>고전 속 인물들이 궁금하다면 <button data-works>작품 속 관계도 불러오기</button></p><p>인물이 많다면 <button data-write="new">글로 적어 한 번에 그리기</button></p></div>
+      <div class="orw"><p>문학 속 인물들이 궁금하다면 <button data-works>작품 속 관계도 불러오기</button></p><p>인물이 많다면 <button data-write="new">글로 적어 한 번에 그리기</button></p></div>
     </section>
   </main>
   <div class="in end" id="s9"><div><h2 id="join"><span class="jw"><span class="ja">누구와</span> <span class="jb">누구를</span></span><br><b>이어 볼까요?</b></h2><p>떠오르는 인물 두 명이면 충분해요.</p><button class="solid big" data-new="blank">새 관계도 그리기</button></div>
@@ -403,7 +403,7 @@ W('wuther','폭풍의 언덕','에밀리 브론테 지음',[P('ct',0,-200,'캐�
  [{...T('ct','he','love','영혼의 반쪽'),ch:[C(2,'broken','엇갈린 사랑')]},T('ea','he','family','데려다 키움',1,0),T('ea','hi','family','부자'),T('ea','ct','family','부녀'),T('hi','he','foe','괴롭힘'),T('ne','ct','friend','곁에서 돌봄'),T('ed','ct','love','부부',2),T('ed','is','family','남매',2),T('he','is','foe','복수를 위한 결혼',2),T('hi','ha','family','부자',3),T('he','li','family','부자',3),T('ed','ci','family','부녀',3),T('li','ci','broken','강요된 결혼',3),T('ha','ci','love','새로 싹튼 사랑',4,2,0,190)],[['린턴가','ed is']]);
 W('miser','레 미제라블','빅토르 위고 지음',[P('jv',0,0,'장 발장','빵을 훔친 죄로 19년',25,1,1),P('my',-250,-270,'미리엘 주교','은촛대를 내어 준 사람',9,0),P('ja',-360,0,'자베르','법만 믿는 경감',39,2,3),P('fa',90,-270,'팡틴','코제트의 어머니',2,3),P('co',360,-60,'코제트','장 발장이 키운 딸',26,0),P('th',360,230,'테나르디에','여관 주인',7,2),P('tm',50,280,'테나르디에 부인','코제트를 부려 먹음',42,2),P('ma',700,-60,'마리우스','가난한 법학도',24,0,0,3),P('ep',700,230,'에포닌','테나르디에의 딸',3,3,0,3),P('ga',540,500,'가브로슈','거리의 아이',44,0,0,3),P('en',940,500,'앙졸라','바리케이드의 지도자',6,1,0,3)],
  [T('my','jv','friend','새 삶을 열어 줌',1,1),{...T('ja','jv','foe','끈질긴 추격'),ch:[C(3,'friend','목숨을 빚짐',0)]},T('fa','jv','friend','딸을 부탁함',1,1),T('fa','co','family','모녀'),T('jv','co','family','양아버지와 딸',2),T('th','co','foe','구박하며 부림'),T('th','tm','family','부부'),T('ma','co','love','첫눈에 반함',3),T('ep','ma','crush','짝사랑',3),T('th','ep','family','부녀',3),T('th','ga','family','부자',3),T('ma','en','friend','동지',3),T('ga','en','friend','바리케이드의 동지',3)],[['테나르디에 집안','th tm ep ga']]);
-const WORKS=[['한국 고전',['chun','hong','sim','heung','janghwa','guun']],['외국 고전',['romeo','hamlet','pride','wuther','miser']]],BY={chun:'판소리계 소설',romeo:'윌리엄 셰익스피어 지음'};
+const WORKS=[['한국 문학',['chun','hong','sim','heung','janghwa','guun']],['세계 문학',['romeo','hamlet','pride','wuther','miser']]],BY={chun:'판소리계 소설',romeo:'윌리엄 셰익스피어 지음'};
 const BLANKPIC={people:[],ties:[],groups:[]};
 const copy=o=>JSON.parse(JSON.stringify(o));
 function fresh(k){const t=snug(copy(TPL[k]));return relabel({title:t.title,people:t.people,ties:t.ties,groups:t.groups})}
