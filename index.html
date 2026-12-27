@@ -693,7 +693,12 @@ const looks=(p,T,used)=>{const h=HAIR.findIndex(n=>[p.r,p.n].some(v=>v===n||n.le
   const W=[1,2,3,55,36,41,43],E=[0,6,35,56,40,7],pool=F&&!M?W:M&&!F?E:[0,1,6,2,35,3,56,55,40,36,7,41],n=c=>used.filter(u=>u===c).length;return pool.reduce((a,c)=>n(c)<n(a)?c:a)};
 let wnew=true;
 /* ---------- AI에게 물어 그리기: 질문을 복사해 주고, 받은 답을 읽는다 ---------- */
-const askFor=t=>`‘${t}’의 인물관계도를 그리려고 해요. 검색할 수 있으면 검색해서 확인하고, 아래 형식에 맞춰 코드 블록 하나로만 답해 주세요. 설명은 붙이지 마세요.
+const askFor=t=>`‘${t}’의 주요 인물 관계도를 그리려고 해요. 검색할 수 있으면 검색해서 확인하고, 아래 형식에 맞춰 코드 블록 하나로만 답해 주세요. 설명은 붙이지 마세요.
+
+먼저 인물을 골라 주세요
+- 이야기를 이끄는 주요 인물만 5명에서 8명까지 골라 주세요. 8명을 넘기지 말고, 5명으로 충분하면 5명만 적어 주세요.
+- 주인공과 상대역, 주인공과 맞서는 인물, 결말을 바꾸는 인물 순서로 고르세요.
+- 그 인물을 빼도 줄거리를 설명할 수 있으면 빼 주세요. 한두 번 나오는 인물, 특별 출연, 이름만 나오는 가족이나 동료, 이웃, 직원은 넣지 마세요.
 
 형식 (한 줄에 하나씩)
 제목: 작품 제목
@@ -703,20 +708,27 @@ const askFor=t=>`‘${t}’의 인물관계도를 그리려고 해요. 검색할
 [무리 이름] 인물 이름, 인물 이름
 
 규칙
-- 중요한 인물 6명에서 12명까지, 모든 인물을 한 명 이상과 이어 주세요.
+- 고른 인물을 중요한 순서대로 모두 소개한 다음 관계를 적어 주세요. 소개하지 않은 사람은 관계와 무리에도 적지 마세요.
 - 배우 이름이 아니라 극 중 인물 이름을 쓰고, 같은 인물은 늘 똑같은 이름으로 적어 주세요.
+- 관계는 줄거리에 중요한 것만, 두 사람 사이에 하나씩 적어 주세요. 모든 인물을 한 명 이상과 이어 주세요.
 - 소개 뒤에는 | 를 쓰고 성별(여자, 남자)과 나이대(아이, 학생, 청년, 중년, 노인)를 적어 주세요.
 - 소개는 15자, 관계는 10자 안팎으로 직접 쓴 말로 짧게 적고, 대사나 공식 소개 글은 옮기지 마세요.
 - 관계에는 되도록 연인, 짝사랑, 부부, 모녀, 형제, 친구, 원수, 비밀, 이별 같은 쉬운 낱말을 넣어 주세요.
 - 괄호 안의 숫자는 실제 회차가 아니에요. 이야기의 초반은 (1화), 중반은 (2화), 결말은 (3화)로 적어 주세요.
-- 관계가 바뀌면 같은 두 사람을 같은 순서로 한 줄 더 적어 주세요. 반전은 드러나는 때에 맞추고, 소개에는 반전을 적지 마세요.
+- 관계가 크게 바뀔 때만 같은 두 사람을 같은 순서로 한 줄 더 적어 주세요. 반전은 드러나는 때에 맞추고, 소개에는 반전을 적지 마세요.
 - 무리는 가족이나 회사처럼 뚜렷할 때만 적고, 한 사람은 한 무리에만 넣어 주세요.
-- 확실하지 않은 내용은 지어내지 말고 빼 주세요. 작품을 모르면 ‘모르는 작품’이라고만 답해 주세요.`;
+- 확실하지 않은 내용은 지어내지 말고 빼 주세요. 작품을 모르면 ‘모르는 작품’이라고만 답해 주세요.
+
+답하기 전에 소개한 인물이 8명 이하인지, 소개하지 않은 이름이 섞이지 않았는지 확인해 주세요.`;
 const atitle=()=>$('at').value.replace(/[\s‘’]+/g,' ').trim();
 function readAsk(src){const all=src.replace(/\r/g,''),box=all.match(/```[^\n]*\n([\s\S]*?)(?:```|$)/);let title='';
   const L=(box?box[1]:all).split('\n').map(l=>l.replace(/\*\*|__|`/g,'').replace(/^\s*(?:#{1,6}|>|\d{1,2}[.)]|[-•*·–])\s+/,'').replace(/\s*(?:【[^】]*】|\[\d+\]|\(\[[^)]*\)+)\s*$/,'').trim()).filter(l=>{const t=l.match(/^(?:작품 ?)?제목\s*[:：]\s*(.+)$/);if(t){title=title||t[1].replace(/^[‘'"“《<]+|[’'"”》>]+$/g,'').slice(0,60);return false}return l&&!/^(형식|규칙|인물|관계|무리|인물 소개|text|plaintext)\s*[:：]?$/i.test(l)&&!/[:：]$/.test(l)});
-  const who={},v=readText(L.map(l=>{const m=l.match(/^([^:：]+)[:：](.*?)\s*[|｜]\s*(.+)$/);if(!m)return l;who[m[1].trim()]=m[3];return m[1]+': '+m[2].trim()}).join('\n'));for(const p of v.P.values()){const h=who[p.n]||'';p.g=/여/.test(h)?1:/남/.test(h)?0:null;p.o=['아이','학생','청년','중년','노인'].findIndex(x=>h.includes(x))}v.T.sort((a,b)=>a.ep-b.ep);return{v,title,none:!v.T.length&&/모르는 작품/.test(all)}}
-function acheck(){const s=$('aa').value,{v,none}=readAsk(s),n=v.P.size,ok=!none&&n>1&&v.T.length>0;$('ago').disabled=!ok;$('ares').textContent=!s.trim()?'':none?'AI가 모르는 작품이라고 답했어요. 제목에 나온 해나 드라마, 영화 같은 말을 덧붙여 다시 물어보세요.':ok?`인물 ${n}명, 관계 ${v.T.length}개${v.G.length?`, 무리 ${v.G.length}개`:''}를 찾았어요.${v.bad.length?` 읽지 못한 ${v.bad.length}줄은 빼고 그려요.`:''}`:'인물과 관계를 찾지 못했어요. 질문을 복사해서 물어본 답인지 확인해 주세요.'}
+  const who={},v=readText(L.map(l=>{const m=l.match(/^([^:：]+)[:：](.*?)\s*[|｜]\s*(.+)$/);if(!m)return l;who[m[1].trim()]=m[3];return m[1]+': '+m[2].trim()}).join('\n'));for(const p of v.P.values()){const h=who[p.n]||'';p.g=/여/.test(h)?1:/남/.test(h)?0:null;p.o=['아이','학생','청년','중년','노인'].findIndex(x=>h.includes(x))}
+  // 소개한 인물이 셋 이상이면, 관계나 무리에만 나온 이름은 줄여 쓴 이름이면 합치고 아니면 뺀다
+  const main=[...v.P.values()].filter(p=>p.r||who[p.n]).map(p=>p.n);let cut=0;if(main.length>2){const to={};for(const n of v.P.keys()){if(main.includes(n)){to[n]=n;continue}const m=n.length>1?main.filter(x=>x.endsWith(n)||n.endsWith(x)||x.startsWith(n+' ')):[];to[n]=m.length===1?m[0]:null;if(!to[n])cut++;v.P.delete(n)}
+    v.T=v.T.map(t=>({...t,a:to[t.a],b:to[t.b]})).filter(t=>t.a&&t.b&&t.a!==t.b);v.G=v.G.map(g=>({n:g.n,a:[...new Set(g.a.map(n=>to[n]).filter(Boolean))]})).filter(g=>g.a.length)}
+  v.T.sort((a,b)=>a.ep-b.ep);return{v,title,cut,none:!v.T.length&&/모르는 작품/.test(all)}}
+function acheck(){const s=$('aa').value,{v,none,cut}=readAsk(s),n=v.P.size,ok=!none&&n>1&&v.T.length>0;$('ago').disabled=!ok;$('ares').textContent=!s.trim()?'':none?'AI가 모르는 작품이라고 답했어요. 제목에 나온 해나 드라마, 영화 같은 말을 덧붙여 다시 물어보세요.':ok?`인물 ${n}명, 관계 ${v.T.length}개${v.G.length?`, 무리 ${v.G.length}개`:''}를 찾았어요.${v.bad.length?` 읽지 못한 ${v.bad.length}줄은 빼고 그려요.`:''}${cut?` 소개가 없는 이름 ${cut}개도 뺐어요.`:''}`:'인물과 관계를 찾지 못했어요. 질문을 복사해서 물어본 답인지 확인해 주세요.'}
 const aready=()=>{$('acopy').disabled=!atitle();$('amsg').textContent='';$('aq').hidden=true};
 function openAsk(t=''){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(t)$('at').value=t.slice(0,60);aready();acheck();$('da').showModal();$('da').scrollTop=0;if(!touch&&!t)$('at').focus()}
 $('at').oninput=aready;$('at').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&atitle())$('acopy').click()};$('aa').oninput=acheck;
