@@ -169,6 +169,8 @@ dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-
 }
 @media(max-width:520px){header [data-act=mine]{display:none}header button{min-width:40px;padding:0 8px}header .solid{padding:0 16px}}
 @media(max-width:520px){.tpls{gap:12px}.tpl .th{height:140px}.kinds{height:auto}.faces{height:340px;padding:0 16px}.reel div{gap:10px 6px;padding-bottom:10px}.dock{border-radius:24px!important}.dock button{border-radius:16px;flex-direction:column;gap:0;font-size:13px;padding:5px 11px;min-height:52px}#epbar{top:66px;left:14px;right:auto;width:calc(100% - 28px)}nav .bar button{padding:0 12px}.tpl b{padding:0 14px}.tpl small{padding:6px 14px 16px}}
+/* 메인 페이지: 글과 그림을 끌어서 복사하지 못하게 */
+#home{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#home img{-webkit-user-drag:none}#home :is(input,textarea){-webkit-user-select:text;user-select:text}
 </style>
 </head>
 <body>
@@ -798,6 +800,7 @@ const hot=window.claude?.hot;hot?.ready?hot.ready(boot):boot(hot?.data);
 Promise.all([document.fonts.load('400 21px "Seolleim"','홍연 인물 성춘향'),document.fonts.load('400 13px "Pretendard Variable"','월매의 딸')]).then(()=>{pics();draw()}).catch(()=>0);
 document.fonts.addEventListener?.('loadingdone',()=>draw());
 }
+['dragstart','copy','cut'].forEach(k=>document.getElementById('home').addEventListener(k,e=>{if(!e.target.closest?.('input,textarea'))e.preventDefault()}));   // 메인 페이지의 끌기와 복사 막기
 </script>
 </body>
 </html>
