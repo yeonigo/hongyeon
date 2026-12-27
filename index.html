@@ -260,7 +260,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const CW=136,PH=104;                                   // 인물 카드 폭, 얼굴 칸 높이
 const FILL=[['하양','#fff',INK],['연분홍','#ffe1dd',INK],['붉은색',RED,'#fff'],['먹색',INK,'#fff'],['살구','#ffd9b8',INK]];
 const TIES={love:['연인',RED,2.8,2],crush:['짝사랑',RED,2.4,1],family:['가족',INK,1.5,0],friend:['친구',INK,1.8,0],foe:['적대',INK,1.8,1],secret:['비밀','#8b6f72',2.4,0],broken:['끊어진 인연',RED,2.4,0]};
-const HAIR=(window.CLASSIC||[]).map(c=>c.n),SETS=[['기본',0,4,6,10,55,57],['현대',35,45,67,72],['한국 고전',10,20,30,32,4,6],['외국 고전',20,30,32,35],['판타지',57,67],['동물',45,55,72,74]],faceSet=h=>SETS.findIndex(([,...r])=>r.some((a,i)=>i%2===0&&h>=a&&h<r[i+1])),MOOD=['웃음','무표정','화남','슬픔'];
+const HAIR=(window.CLASSIC||[]).map(c=>c.n),SETS=[['기본',0,4,6,10,55,57],['현대',35,45,67,72],['한국 고전',10,20,30,32,4,6],['외국 고전',20,30,32,35],['판타지',57,67],['동물',45,55,72,75]],faceSet=h=>SETS.findIndex(([,...r])=>r.some((a,i)=>i%2===0&&h>=a&&h<r[i+1])),MOOD=['웃음','무표정','화남','슬픔'];
 
 /* ---------- 낙서 선 ---------- */
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -296,12 +296,12 @@ const edge=(c,h,to)=>{const dx=to[0]-c[0],dy=to[1]-c[1],k=Math.min((CW/2+9)/(Mat
 
 /* ---------- 낙서 얼굴 (100×100 칸) ---------- */
 const el=(x,y,a,b)=>`M${x-a} ${y}C${x-a} ${y-b*1.3} ${x+a} ${y-b*1.35} ${x+a} ${y}C${x+a} ${y+b*1.32} ${x-a} ${y+b*1.36} ${x-a} ${y}Z`;
-const TONE=[INK,'#3a2023',RED,'#a30d20','#e3b04b','#b9b2b2','#fff','#36343b','#f0868b','#7d574c'];
+const TONE=[INK,'#3a2023',RED,'#a30d20','#e3b04b','#b9b2b2','#fff','#36343b','#f0868b','#7d574c','#fbc9ca'];
 const PROP=['안경','선글라스','안대','콧수염','턱수염','마스크','흉터','점'],CLASH=[6,5,3,32,32,24,0,0];   // 함께 쓸 수 없는 소품
 const propOk=(h,i)=>{const C=window.CLASSIC?.[h]||{};return!(C.an&&i>2&&i<6)&&!(C.mus&&i===3)&&!(C.pir&&i===2)};
 function classic(C,m,pr=0){const c=[],p=(d,f,w)=>c.push({k:'p',d,f,s:INK,w}),[x,y,s]=C.e,A=C.an,Z=A?.[0]?'#fff':INK;   // 매그니픽 인물: 몸은 그림, 표정은 낙서 얼굴과 같은 붓
   if(A){const e=(q,w=2,k=Z)=>c.push({k:'p',d:q,f:'none',s:k,w});p(A[0]?el(41,54,3,3)+el(59,54,3,3):'M0 0','#fff',0);p(el(41,54,1.9,1.8)+el(59,54,1.9,1.8),INK,1);   // 동물: 코는 그대로, 입과 눈썹만
-    if(m===2)e('M35 45L45 49.500M65 45L55 49.500');if(m===3)e('M35 49L44 45.500M65 49L56 45.500',1.8);
+    if(m===2)e(C.sb?'M38 46.800L45.500 50M62 46.800L54.500 50':'M35 45L45 49.500M65 45L55 49.500');if(m===3)e('M35 49L44 45.500M65 49L56 45.500',1.8);
     const has=i=>pr>>i&1;props(has,c,1);
     if(A.length>1){const[,X,Y,st]=A,q=(d,w)=>e(d.replace(/(-?[\d.]+) (-?[\d.]+)/g,(_,a,b)=>n1(X+ +a)+' '+n1(Y+ +b)),1.7,INK);if(st)q('M0 -2.500L0 0');q(st?['M-6 0C-5 3 -1 3 0 0C1 3 5 3 6 0','M-5 .5L5 .5','M-5.500 3C-3 -.8 3 -.8 5.500 3','M-5.500 3C-3 -.8 3 -.8 5.500 3'][m]:['M-6 0C-3 4 3 4 6 0','M-5 1L5 1','M-6 3C-3 -1 3 -1 6 3','M-6 3C-3 -1 3 -1 6 3'][m])}
     if(m===3)p('M62 58C59 63 60 66 62 66C65 66 65 62 62 58Z','#bfe0f2',1.2);
