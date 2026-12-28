@@ -144,7 +144,7 @@ label,.lab{display:block;font-size:14px;font-weight:600;color:var(--soft);margin
 #lib{margin-top:24px;border-radius:16px;background:#fdf6f5;padding:0 18px}#lib[open]{padding-bottom:18px}.cat{background:#fff;border-radius:14px;padding:0 16px;margin-top:8px}.cat[open]>.wks{padding-bottom:16px}#lib .cat>summary{font:400 19px/1.2 var(--hand)}.cat>summary span{font-family:var(--sans)}#lib summary{display:flex;align-items:center;gap:8px;min-height:54px;cursor:pointer;list-style:none;font-weight:600;font-size:16px}#lib summary::-webkit-details-marker{display:none}#lib summary span{color:var(--soft);font-weight:400;font-size:14px}#lib summary::after{content:'';margin-left:auto;width:9px;height:9px;border:solid var(--red);border-width:0 2.4px 2.4px 0;border-radius:2px;transform:translateY(-3px) rotate(45deg);transition:transform .2s}#lib[open]:not(.shut)>summary::after,#lib .cat[open]:not(.shut)>summary::after{transform:translateY(2px) rotate(225deg)}#lib summary:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:16px}#hit{margin-top:12px}#hit p{margin-bottom:8px!important}#da [hidden]{display:none}.wks{display:flex;flex-wrap:wrap;gap:10px}.wk{display:inline-flex;align-items:baseline;gap:9px;max-width:100%;min-height:48px;padding:12px 20px;border-radius:99px;background:#fdf1ef;font-weight:400;text-align:left;transition:background .15s}.wk:hover{background:#ffe1dd}.wk b{font:400 19px/1.25 var(--hand);white-space:nowrap}.wk small{font-size:14px;line-height:1.25;color:var(--soft)}
 @media(max-width:359px){#da .seg a{font-size:13px!important;letter-spacing:-.03em}}@media(max-width:560px){#da{padding:22px 18px}#da #acopy{flex:1 0 100%;justify-content:center;text-align:center}#da .seg a{flex:1 1 0;justify-content:center;padding:0 4px!important;white-space:nowrap}#da .hd h3{font-size:24px}#lib{padding:0 14px}.wks{gap:8px}.wk{padding:12px 14px;gap:7px}.wk b{font-size:18px}.wk small{font-size:13px}}
 #wempty{position:absolute;left:50%;top:50%;transform:translate(-50%,70px);white-space:nowrap}#wempty[hidden]{display:none}
-#da p{margin:0;font-size:15px;line-height:1.6}#da h4{margin:22px 0 10px;font:400 20px/1.2 var(--hand)}#da .seg{margin-top:10px}#da .seg a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fbf2f1;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}#da .hint{margin-top:8px;font-size:14px;white-space:pre-line}#da .hint:empty{display:none}#aa{height:min(110px,15vh);line-height:1.6}#aq{margin-top:8px;height:120px;font-size:13px}#da button:disabled{opacity:.4}
+#da p{margin:0;font-size:15px;line-height:1.6}#da h4{margin:22px 0 10px;font:400 20px/1.2 var(--hand)}#da .seg{margin-top:10px}#am button{min-height:40px;padding:0 16px}#da .seg a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fbf2f1;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}#da .hint{margin-top:8px;font-size:14px;white-space:pre-line}#da .hint:empty{display:none}#aa{height:min(110px,15vh);line-height:1.6}#aq{margin-top:8px;height:120px;font-size:13px}#da button:disabled{opacity:.4}
 #dw p{font-size:15px;line-height:1.6;margin:0}.how{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 8px;margin:12px 0;font-size:14px;line-height:1.5}.how dt{color:var(--soft);font-weight:600}.how dd{margin:0}#wt{height:min(210px,30vh);line-height:1.7}#dw #wmsg{margin:8px 0 12px;font-size:14px;min-height:1.6em;white-space:pre-line}#wgo:disabled{opacity:.4}
 #opts{display:grid;gap:7px;margin:0 0 14px}#opts>div{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center}#opts span{font-size:14px;font-weight:600;color:var(--soft)}#opts button{min-height:38px;padding:0 11px;font-size:14px}#shot.clear{background:repeating-conic-gradient(#f0eaea 0 25%,#fff 0 50%) 0 0/18px 18px}
 #big{width:min(900px,calc(100vw - 16px));max-height:94vh;padding:18px}#big p{margin:0 0 14px;font-size:16px;line-height:1.6}#big img{display:block;width:100%;border:1.5px solid var(--line);border-radius:var(--r);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
@@ -241,7 +241,8 @@ dialog .hd{display:flex;justify-content:space-between;align-items:center;margin-
   <p class="hint" style="font-size:14px">관계도는 이 브라우저에만 저장돼요. 다른 기기로 옮기거나 보관하려면 저장 메뉴에서 코드를 복사해 두세요.</p></dialog>
 <dialog id="da"><div class="hd"><h3>작품 제목으로 그리기</h3><button data-x>닫기</button></div>
   <p>작품 제목을 적어 AI에게 물어보고, 받은 답을 붙여넣으면 관계도가 그려져요.</p>
-  <h4>1. 제목 적고 질문 복사하기</h4><input class="f" id="at" maxlength="60" autocomplete="off" placeholder="작품 제목 (예: 해리 포터, 소설)" aria-label="작품 제목">
+  <h4>1. 제목 적고 질문 복사하기</h4><input class="f" id="at" maxlength="60" autocomplete="off" placeholder="작품 제목 (예: 해리 포터)" aria-label="작품 제목">
+  <div class="seg" id="am" role="group" aria-label="매체"><button aria-pressed="false">드라마</button><button aria-pressed="false">영화</button><button aria-pressed="false">소설</button><button aria-pressed="false">만화</button></div>
   <div id="hit" hidden><p role="status">바로 볼 수 있는 작품이에요. 누르면 열려요.</p><div class="wks"></div></div>
   <div class="seg"><button class="solid" id="acopy" disabled>질문 복사</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">챗GPT 열기</a><a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">클로드 열기</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">제미나이 열기</a></div><p class="hint" id="amsg" role="status"></p><textarea class="f" id="aq" readonly hidden aria-label="AI에게 물어볼 질문"></textarea>
   <h4>2. 받은 답 붙여넣기</h4><textarea class="f" id="aa" spellcheck="false" aria-label="AI가 준 답" placeholder="AI가 준 답을 그대로 붙여넣으세요"></textarea><p class="hint" id="ares" role="status"></p>
@@ -706,12 +707,13 @@ function wfind(){const q=flat($('at').value.split(/[,，(（]/)[0]),K=q.length<2
 document.addEventListener('click',e=>{if(e.target.closest('[data-works]'))works()});
 
 /* ---------- 글로 적어 그리기 ---------- */
-const GUESS=[['broken',/이별|헤어|파혼|이혼|결별|절연|전 ?(남|여)(친|편|자)|전 ?(아내|부인|연인|애인)|옛 ?(연인|애인|사랑)|떠남/],['secret',/비밀|숨겨|숨긴|몰래|정체|스파이|첩자|밀회/],['crush',/짝사랑|외사랑|청혼|구애|반함|반한|동경|흠모|관심|집착/],['foe',/^적$|적대|숙적|원수|라이벌|경쟁|복수|증오|대립|앙숙|배신|악연|협박|강요|살해|미워|견제|갈등|천적/],['love',/연인|연애|사랑|부부|남편|아내|약혼|커플|결혼|애인|썸|가약/],['family',/가족|부모|엄마|아빠|어머니|아버지|모녀|모자|부녀|부자|자매|형제|남매|딸|아들|동생|언니|누나|오빠|^형$|사촌|할머니|할아버지|조카|삼촌|이모|고모|쌍둥이|손자|손녀|시댁|처가|며느리|사위/]];
+const GUESS=[['broken',/이별|헤어|파혼|이혼|결별|절연|전 ?(남|여)(친|편|자)|전 ?(아내|부인|연인|애인)|옛 ?(연인|애인|사랑)|떠남/],['secret',/비밀|숨겨|숨긴|몰래|정체|스파이|첩자|밀회/],['crush',/짝사랑|외사랑|청혼|구애|반함|반한|동경|흠모|관심|집착/],['foe',/^적$|적대|숙적|원수|라이벌|경쟁|복수|증오|대립|앙숙|배신|악연|협박|강요|살해|미워|견제|갈등|천적|이용/],['love',/연인|연애|사랑|부부|남편|아내|약혼|커플|결혼|애인|썸|가약/],['family',/가족|부모|엄마|아빠|어머니|아버지|모녀|모자|부녀|부자|자매|형제|남매|딸|아들|동생|언니|누나|오빠|^형$|사촌|할머니|할아버지|조카|삼촌|이모|고모|쌍둥이|손자|손녀|시댁|처가|며느리|사위/]];
 const guess=l=>(GUESS.find(([,q])=>q.test(l))||['friend'])[0];
 const ARW={'->':1,'=>':1,'→':1,'⇒':1,'<-':-1,'←':-1,'<->':2,'<=>':2,'↔':2,'⇔':2},LINK='<->|<=>|->|=>|<-|[↔⇔→⇒←\\-–—~]';
 function readText(src){const P=new Map,T=[],G=[],bad=[],who=n=>{if(!P.has(n))P.set(n,{n,r:'',ep:0});return P.get(n)},names=v=>v.split(/[,،、，]/).map(x=>x.trim()).filter(Boolean),ok=a=>a.length&&a.every(n=>n.length<=20);
   src.split(/\r?\n/).slice(0,500).forEach((raw,i)=>{let l=raw.trim().replace(/^[•*·]\s*/,'');if(!l)return;const fail=()=>bad.push([i+1,raw.trim()]);
     let ep=0;l=l.replace(/\s*[(（]\s*(\d{1,3})\s*화(?:부터)?\s*[)）]\s*$/,(_,n)=>(ep=clamp(+n,1,999),''));
+    l=l.replace(/\s*[(（]\s*(초반|도입|중반|전개|후반|종반|절정|결말)[^()（）]{0,12}[)）]\s*$/,(_,n)=>(ep=/초|도/.test(n)?1:/중|전/.test(n)?2:3,''));
     const g=l.match(/^\[([^\]]{1,30})\]\s*:?\s*(.*)$/);if(g){const a=names(g[2]);if(!ok(a))return fail();a.forEach(who);G.push({n:g[1].trim(),a});return}
     const c=l.search(/[:：]/),left=(c<0?l:l.slice(0,c)).trim(),right=c<0?'':l.slice(c+1).trim().slice(0,60);if(!left)return fail();
     let q=P.has(left)?[left]:left.split(new RegExp(`\\s+(${LINK})\\s+`));if(q.length<3&&!P.has(left))q=left.split(new RegExp(`\\s*(${LINK})\\s*`));
@@ -725,47 +727,63 @@ const looks=(p,T,used)=>{const h=HAIR.findIndex(n=>[p.r,p.n].some(v=>v===n||n.le
   const W=[1,2,3,55,36,41,43],E=[0,6,35,56,40,7],pool=F&&!M?W:M&&!F?E:[0,1,6,2,35,3,56,55,40,36,7,41],n=c=>used.filter(u=>u===c).length;return pool.reduce((a,c)=>n(c)<n(a)?c:a)};
 let wnew=true;
 /* ---------- 작품 제목으로 그리기: 질문을 복사해 주고, 받은 답을 읽는다 ---------- */
-const askFor=t=>`‘${t}’의 주요 인물 관계도를 그리려고 해요. 검색할 수 있으면 검색해서 확인하고, 아래 형식에 맞춰 코드 블록 하나로만 답해 주세요. 설명은 붙이지 마세요.
+const askFor=(t,m)=>`‘${t}${m?', '+m:''}’의 주요 인물 관계도를 작성해 주세요. 가능하면 검색으로 원작·방영 정보와 최종 결말까지 확인한 뒤, 아래 규칙과 형식에 맞춰 **코드 블록 하나로만** 답하세요. 설명, 머리말, 꼬리말은 절대 붙이지 마세요.
 
-먼저 인물을 골라 주세요
-- 이야기를 이끄는 주요 인물만 5명에서 8명까지 골라 주세요. 8명을 넘기지 말고, 5명으로 충분하면 5명만 적어 주세요.
-- 주인공과 상대역, 주인공과 맞서는 인물, 결말을 바꾸는 인물 순서로 고르세요.
-- 그 인물을 빼도 줄거리를 설명할 수 있으면 빼 주세요. 한두 번 나오는 인물, 특별 출연, 이름만 나오는 가족이나 동료, 이웃, 직원은 넣지 마세요.
+[내부 분석 단계 — 출력에는 쓰지 마세요]
+1. 매체·분량 파악:
+   - 드라마: 총 몇 부작(시즌 여부 포함)인지 확인하고 초반·중반·결말 구간을 나눕니다.
+   - 영화: 러닝타임 기준 도입·전개(터닝포인트)·절정/결말 구간을 나눕니다.
+   - 소설: 권수·장 구성·완결 여부(단행본/웹소설 기준)를 확인하고 초반·중반·결말 구간을 나눕니다.
+   - 만화: 총 권수/화수·연재 완결 여부(출판만화/웹툰 기준)를 확인하고 초반·중반·결말 구간을 나눕니다.
+2. 각색·판본 기준: 동명 이작품이나 리메이크·원작 차이가 있으면 지정된 매체 버전을 우선합니다.
+3. 스포일러·반전 분리: 인물 소개에는 초반 기준 정보만 쓰고, 정체·출생·배신 등 반전은 해당 시점의 관계 줄에만 반영합니다.
 
-형식 (한 줄에 하나씩)
-제목: 작품 제목
-인물 이름: 짧은 소개 | 여자 청년
-인물 이름 - 다른 인물 이름: 관계 (1화)
-인물 이름 -> 다른 인물 이름: 한쪽에서만 향하는 관계 (2화)
+[인물 선정 기준]
+- 서사를 이끄는 핵심 인물만 5~8명 고르세요. 5명으로 충분하면 5명만 적고, 8명을 넘기지 마세요.
+- 우선순위: 주인공 → 상대역/핵심 파트너 → 주된 대립·갈등 인물 → 전개·결말을 바꾸는 인물.
+- 제외 대상: 빼도 핵심 줄거리가 성립하는 인물, 특별출연/카메오, 이름만 언급되는 가족·동료·이웃·직원.
+- 반드시 극 중 이름(동일 인물은 표기 통일)을 쓰세요. 배우·작가 이름은 금지합니다.
+
+[출력 형식 — 한 줄에 하나씩]
+제목: 작품 제목 (매체)
+인물 이름: 짧은 소개 | 성별 나이대
+인물 이름 - 다른 인물 이름: 관계 (초반)
+인물 이름 -> 다른 인물 이름: 한쪽 관계 (중반)
 [무리 이름] 인물 이름, 인물 이름
 
-규칙
-- 고른 인물을 중요한 순서대로 모두 소개한 다음 관계를 적어 주세요. 소개하지 않은 사람은 관계와 무리에도 적지 마세요.
-- 배우 이름이 아니라 극 중 인물 이름을 쓰고, 같은 인물은 늘 똑같은 이름으로 적어 주세요.
-- 관계는 줄거리에 중요한 것만, 두 사람 사이에 하나씩 적어 주세요. 모든 인물을 한 명 이상과 이어 주세요.
-- 소개 뒤에는 | 를 쓰고 성별(여자, 남자)과 나이대(아이, 학생, 청년, 중년, 노인)를 적어 주세요.
-- 소개는 15자, 관계는 10자 안팎으로 직접 쓴 말로 짧게 적고, 대사나 공식 소개 글은 옮기지 마세요.
-- 관계에는 되도록 연인, 짝사랑, 부부, 모녀, 형제, 친구, 원수, 비밀, 이별 같은 쉬운 낱말을 넣어 주세요.
-- 괄호 안의 숫자는 실제 회차가 아니에요. 이야기의 초반은 (1화), 중반은 (2화), 결말은 (3화)로 적어 주세요.
-- 관계가 크게 바뀔 때만 같은 두 사람을 같은 순서로 한 줄 더 적어 주세요. 반전은 드러나는 때에 맞추고, 소개에는 반전을 적지 마세요.
-- 무리는 가족이나 회사처럼 뚜렷할 때만 적고, 한 사람은 한 무리에만 넣어 주세요.
-- 확실하지 않은 내용은 지어내지 말고 빼 주세요. 작품을 모르면 ‘모르는 작품’이라고만 답해 주세요.
+[작성 규칙]
+- 소개를 먼저 모두 적은 뒤 관계와 무리를 적으세요. 소개에 없는 이름은 관계·무리 어디에도 쓰지 마세요.
+- 모든 인물은 최소 1명 이상과 연결하세요.
+- 성별은 \`여자\`, \`남자\` 중 하나, 나이대는 \`아이\`, \`학생\`, \`청년\`, \`중년\`, \`노인\` 중 하나만 쓰세요.
+- 소개는 공백 포함 약 15자 내외, 관계는 약 10자 내외로 직접 요약하세요. 공식 시놉시스·대사 복사는 금지합니다.
+- 관계에는 \`연인\`, \`짝사랑\`, \`부부\`, \`모녀\`, \`형제\`, \`친구\`, \`원수\`, \`비밀\`, \`이별\`, \`조력\`, \`대립\` 같은 직관적 단어를 우선 사용하세요.
+- 시점 표기는 실제 회차·쪽수가 아니라 \`(초반)\`, \`(중반)\`, \`(결말)\`만 사용하세요.
+- 두 사람 사이의 관계는 기본 1줄로 적고, 관계가 본질적으로 바뀔 때만 같은 인물 순서로 추가하세요. 상호 관계는 \`-\`, 일방적 감정·이용·집착은 \`->\`를 쓰세요.
+- 무리는 가족·조직·파벌처럼 명확할 때만 적고, 한 사람은 한 무리에만 소속시키세요.
+- 불확실한 정보는 추측해 채우지 말고 빼세요. 아직 완결되지 않았거나 결말을 확인할 수 없으면 확인된 시점까지만 적고, 작품 자체를 확인할 수 없으면 \`모르는 작품\`이라고만 답하세요.
 
-답하기 전에 소개한 인물이 8명 이하인지, 소개하지 않은 이름이 섞이지 않았는지 확인해 주세요.`;
+[자가 검증 — 출력 직전 확인]
+- 인물 수가 5~8명인가?
+- 관계·무리의 모든 이름이 소개 목록과 100% 일치하는가?
+- 각색작인데 원작 설정이 섞이지 않았는가?
+- 코드 블록 외 텍스트가 없는가?`;
 const atitle=()=>$('at').value.replace(/[\s‘’]+/g,' ').trim();
 function readAsk(src){const all=src.replace(/\r/g,''),box=all.match(/```[^\n]*\n([\s\S]*?)(?:```|$)/);let title='';
-  const L=(box?box[1]:all).split('\n').map(l=>l.replace(/\*\*|__|`/g,'').replace(/^\s*(?:#{1,6}|>|\d{1,2}[.)]|[-•*·–])\s+/,'').replace(/\s*(?:【[^】]*】|\[\d+\]|\(\[[^)]*\)+)\s*$/,'').trim()).filter(l=>{const t=l.match(/^(?:작품 ?)?제목\s*[:：]\s*(.+)$/);if(t){title=title||t[1].replace(/^[‘'"“《<]+|[’'"”》>]+$/g,'').slice(0,60);return false}return l&&!/^(형식|규칙|인물|관계|무리|인물 소개|text|plaintext)\s*[:：]?$/i.test(l)&&!/[:：]$/.test(l)});
+  const L=(box?box[1]:all).split('\n').map(l=>l.replace(/\*\*|__|`/g,'').replace(/^\s*(?:#{1,6}|>|\d{1,2}[.)]|[-•*·–])\s+/,'').replace(/\s*(?:【[^】]*】|\[\d+\]|\(\[[^)]*\)+)\s*$/,'').trim()).filter(l=>{const t=l.match(/^(?:작품 ?)?제목\s*[:：]\s*(.+)$/);if(t){title=title||t[1].replace(/\s*[(（][^()（）]*(?:드라마|영화|소설|만화|웹툰|애니)[^()（）]*[)）]\s*$/,'').replace(/^[‘'"“《<]+|[’'"”》>]+$/g,'').slice(0,60);return false}return l&&!/^(형식|규칙|인물|관계|무리|인물 소개|text|plaintext)\s*[:：]?$/i.test(l)&&!/[:：]$/.test(l)});
   const who={},v=readText(L.map(l=>{const m=l.match(/^([^:：]+)[:：](.*?)\s*[|｜]\s*(.+)$/);if(!m)return l;who[m[1].trim()]=m[3];return m[1]+': '+m[2].trim()}).join('\n'));for(const p of v.P.values()){const h=who[p.n]||'';p.g=/여/.test(h)?1:/남/.test(h)?0:null;p.o=['아이','학생','청년','중년','노인'].findIndex(x=>h.includes(x))}
   // 소개한 인물이 셋 이상이면, 관계나 무리에만 나온 이름은 줄여 쓴 이름이면 합치고 아니면 뺀다
   const main=[...v.P.values()].filter(p=>p.r||who[p.n]).map(p=>p.n);let cut=0;if(main.length>2){const to={};for(const n of v.P.keys()){if(main.includes(n)){to[n]=n;continue}const m=n.length>1?main.filter(x=>x.endsWith(n)||n.endsWith(x)||x.startsWith(n+' ')):[];to[n]=m.length===1?m[0]:null;if(!to[n])cut++;v.P.delete(n)}
     v.T=v.T.map(t=>({...t,a:to[t.a],b:to[t.b]})).filter(t=>t.a&&t.b&&t.a!==t.b);v.G=v.G.map(g=>({n:g.n,a:[...new Set(g.a.map(n=>to[n]).filter(Boolean))]})).filter(g=>g.a.length)}
   v.T.sort((a,b)=>a.ep-b.ep);return{v,title,cut,none:!v.T.length&&/모르는 작품/.test(all)}}
-function acheck(){const s=$('aa').value,{v,none,cut}=readAsk(s),n=v.P.size,ok=!none&&n>1&&v.T.length>0;$('ago').disabled=!ok;$('ares').textContent=!s.trim()?'':none?'AI가 모르는 작품이라고 답했어요. 제목에 나온 해나 드라마, 영화 같은 말을 덧붙여 다시 물어보세요.':ok?`인물 ${n}명, 관계 ${v.T.length}개${v.G.length?`, 무리 ${v.G.length}개`:''}를 찾았어요.${v.bad.length?` 읽지 못한 ${v.bad.length}줄은 빼고 그려요.`:''}${cut?` 소개가 없는 이름 ${cut}개도 뺐어요.`:''}`:'인물과 관계를 찾지 못했어요. 질문을 복사해서 물어본 답인지 확인해 주세요.'}
+function acheck(){const s=$('aa').value,{v,none,cut}=readAsk(s),n=v.P.size,ok=!none&&n>1&&v.T.length>0;$('ago').disabled=!ok;$('ares').textContent=!s.trim()?'':/\[자가 검증/.test(s)&&/\[내부 분석/.test(s)&&!ok?'복사한 질문이 들어왔어요. AI에게 물어보고 받은 답을 넣어 주세요.':none?'AI가 모르는 작품이라고 답했어요. 드라마, 영화 같은 매체를 고르거나 제목 뒤에 나온 해를 적어 다시 물어보세요.':ok?`인물 ${n}명, 관계 ${v.T.length}개${v.G.length?`, 무리 ${v.G.length}개`:''}를 찾았어요.${v.bad.length?` 읽지 못한 ${v.bad.length}줄은 빼고 그려요.`:''}${cut?` 소개가 없는 이름 ${cut}개도 뺐어요.`:''}`:'인물과 관계를 찾지 못했어요. 질문을 복사해서 물어본 답인지 확인해 주세요.'}
+const amed=()=>$('am').querySelector('.on')?.textContent||'';
+$('am').onclick=e=>{const b=e.target.closest('button');if(!b)return;const on=!b.classList.contains('on');for(const x of $('am').children){const y=x===b&&on;x.classList.toggle('on',y);x.setAttribute('aria-pressed',y)}aready()};
+const aname=()=>atitle().replace(/\s*[,，][^,，]*(?:드라마|영화|소설|만화|웹툰|애니)[^,，]*$/,'')||atitle();   // 제목 뒤에 직접 적은 매체는 뗀다
 const aready=()=>{$('acopy').disabled=!atitle();$('amsg').textContent='';$('aq').hidden=true;wfind()};
 function openAsk(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());aready();acheck();$('da').showModal();$('da').scrollTop=0;if(!touch)$('at').focus()}
 $('at').oninput=aready;$('at').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&atitle())$('acopy').click()};$('aa').oninput=acheck;
-$('acopy').onclick=async()=>{const q=askFor(atitle());try{await navigator.clipboard.writeText(q);$('aq').hidden=true;$('amsg').textContent='질문을 복사했어요. AI에게 붙여넣고, 받은 답을 아래에 넣어 주세요.'}catch{$('aq').hidden=false;$('aq').value=q;$('aq').focus();$('aq').select();$('amsg').textContent='자동으로 복사하지 못했어요. 아래 글을 모두 골라 직접 복사해 주세요.'}};
-$('ago').onclick=()=>{const{v,title}=readAsk($('aa').value);wnew=true;drawText(v,title||atitle()||'새 관계도')};
+$('acopy').onclick=async()=>{const m=amed(),T=atitle(),q=T!==aname()&&T.includes(m)?askFor(T,''):askFor(aname(),m);try{await navigator.clipboard.writeText(q);$('aq').hidden=true;$('amsg').textContent='질문을 복사했어요. AI에게 붙여넣고, 받은 답을 아래에 넣어 주세요.'+(m||aname()!==atitle()?'':' 드라마, 영화, 소설, 만화 가운데 하나를 고르고 복사하면 더 정확해요.')}catch{$('aq').hidden=false;$('aq').value=q;$('aq').focus();$('aq').select();$('amsg').textContent='자동으로 복사하지 못했어요. 아래 글을 모두 골라 직접 복사해 주세요.'}};
+$('ago').onclick=()=>{const{v,title}=readAsk($('aa').value);wnew=true;drawText(v,title||aname()||'새 관계도')};
 const EX='[월매네] 월매, 성춘향, 향단\n[이 부사 댁] 이몽룡, 방자\n성춘향: 월매의 딸\n이몽룡: 남원 부사의 아들\n변학도: 새로 온 남원 부사 (2화)\n성춘향 - 이몽룡: 백년가약\n성춘향 - 이몽룡: 이별 (2화)\n성춘향 - 이몽룡: 다시 만난 연인 (3화)\n월매 - 성춘향: 모녀\n성춘향 - 향단: 단짝\n이몽룡 - 방자: 심부름\n변학도 -> 성춘향: 수청 강요 (2화)';
 function wcheck(){const v=readText($('wt').value),n=v.P.size;$('wgo').disabled=!n;$('wmsg').textContent=(n?`인물 ${n}명, 관계 ${v.T.length}개${v.G.length?`, 무리 ${v.G.length}개`:''}를 찾았어요.`:'')+(v.bad.length?`${n?'\n':''}읽지 못한 줄: ${v.bad.slice(0,3).map(([i,t])=>`${i}번째 ‘${t.slice(0,18)}${t.length>18?'…':''}’`).join(', ')}${v.bad.length>3?` 외 ${v.bad.length-3}줄`:''}`:'')}
 $('wt').oninput=wcheck;$('wex').onclick=()=>{const w=$('wt');w.value=w.value.trim()?w.value.trimEnd()+'\n'+EX:EX;wcheck();w.focus()};
