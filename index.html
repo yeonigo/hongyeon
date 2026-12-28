@@ -150,7 +150,7 @@ label,.lab{display:block;font-size:14px;font-weight:600;color:var(--soft);margin
 #big{width:min(900px,calc(100vw - 16px));max-height:94vh;padding:18px}#big p{margin:0 0 14px;font-size:16px;line-height:1.6}#big img{display:block;width:100%;border:1.5px solid var(--line);border-radius:var(--r);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 .labr{display:flex;align-items:center;justify-content:space-between}.labr button{background:#fbf2f1;font-size:14px;padding:0 13px;min-height:36px}.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button{padding:0 13px;background:#fbf2f1;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.grid button{padding:2px;aspect-ratio:1;background:var(--rose);border-radius:14px}.grid button.on{box-shadow:0 0 0 2px var(--red);background:#fff}.grid svg{width:100%}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px}.tabs button{padding:0 6px;font-size:13.500px;min-height:40px}
-.sw button{width:44px;padding:0;border:1.5px solid var(--line)}.sw button.on{outline:3px solid var(--red);outline-offset:2px}
+.sw.g4{display:grid;grid-template-columns:repeat(4,44px);gap:10px}.sw button{width:44px;padding:0;border:1.5px solid var(--line)}.sw button.on{outline:3px solid var(--red);outline-offset:2px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.acts button{background:#fbf2f1;font-size:15px}
 .kind{display:grid;gap:3px}.kind button{display:grid;grid-template-columns:88px minmax(0,1fr);justify-content:stretch;text-align:left;font-size:15px;padding:0 14px;border-radius:14px}.kind button.on{background:var(--rose);color:var(--red)}.kind svg{width:100%;height:36px}
 .list button{width:100%;justify-content:flex-start;padding:4px 8px;text-align:left}.list svg{width:42px;height:42px;flex:none}.list small{font-weight:400;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
@@ -265,6 +265,7 @@ const $=i=>document.getElementById(i),RED='#d5112b',INK='#2a1719',HAND='"Seollei
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n1=v=>Math.round(v*10)/10,uid=()=>Math.random().toString(36).slice(2,9);
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const CW=136,PH=104;                                   // 인물 카드 폭, 얼굴 칸 높이
+const GFILL=[['분홍','#fdf0ee','#a84a50'],['살구','#fdf4e6','#a84a50'],['노랑','#fdf8d4','#7d6410'],['연두','#eef6e0','#557030'],['민트','#e2f5ef','#2c7263'],['하늘','#e6f2fb','#336a92'],['보라','#f2ecfa','#74539b'],['회색','#f1f0ef','#665b5c']];   // 무리 바탕: 이름, 바탕, 글자
 const FILL=[['하양','#fff',INK],['연분홍','#ffe1dd',INK],['붉은색',RED,'#fff'],['먹색',INK,'#fff'],['살구','#ffd9b8',INK]];
 const TIES={love:['연인',RED,2.8,2],crush:['짝사랑',RED,2.4,1],family:['가족',INK,1.5,0],friend:['친구',INK,1.8,0],foe:['적대',INK,1.8,1],secret:['비밀','#8b6f72',2.4,0],broken:['끊어진 인연',RED,2.4,0]};
 const HAIR=(window.CLASSIC||[]).map(c=>c.n),SETS=[['기본',0,4,6,10,55,57],['현대',35,45,67,72],['한국 고전',10,20,30,32,4,6],['외국 고전',20,30,32,35],['판타지',57,67],['동물',45,55,72,75],['신화',75,88]],faceSet=h=>SETS.findIndex(([,...r])=>r.some((a,i)=>i%2===0&&h>=a&&h<r[i+1])),MOOD=['웃음','무표정','화남','슬픔'];
@@ -353,7 +354,7 @@ function scene(m,o={}){const now=o.ep??99999,vis=p=>(p.ep||1)<=now,P={},out=[];
   const badge=(x,y)=>[{k:'p',d:el(x,y,11,8.5),f:RED,s:'#fff',w:2.5},{k:'t',x,y:y+5.5,t:'?',z:16,b:700,f:'#fff',ff:SANS}];
   for(const q of m.people)if(vis(q)){const p=o.hide&&q.sp?{...q,n:'???',r:'',img:'',c:0}:q;const z=size(p);P[p.id]={p,z,c:[p.x,p.y]}}
   const near=o.focus&&new Set([o.focus,...m.ties.filter(t=>vis(t)&&(t.a===o.focus||t.b===o.focus)).flatMap(t=>[t.a,t.b])]);
-  for(const g of m.groups){const c=[{k:'p',d:rough(g.x,g.y,g.w,g.h,g.id,1.2,24),f:g.c?'#fdf4e6':'#fdf0ee',s:o.sel===g.id?RED:'none',w:1.6},{k:'t',x:g.x+28,y:g.y+36,t:g.n||'무리',z:19,b:400,f:'#a84a50',al:'start'}];
+  for(const g of m.groups){const c=[{k:'p',d:rough(g.x,g.y,g.w,g.h,g.id,1.2,24),f:(GFILL[g.c]||GFILL[0])[1],s:o.sel===g.id?RED:'none',w:1.6},{k:'t',x:g.x+28,y:g.y+36,t:g.n||'무리',z:19,b:400,f:(GFILL[g.c]||GFILL[0])[2],al:'start'}];
     if(o.sel===g.id)c.push({k:'p',d:`M${g.x+g.w-24} ${g.y+g.h-8}L${g.x+g.w-8} ${g.y+g.h-24}M${g.x+g.w-15} ${g.y+g.h-7}L${g.x+g.w-7} ${g.y+g.h-15}`,f:'none',s:RED,w:3});
     out.push({k:'g',id:g.id,o:1,c})}
   const pair={},lab=[];
@@ -502,7 +503,7 @@ function clean(o){ // 밖에서 받은 데이터는 모양을 다시 맞춘다
   if(!o||!Array.isArray(o.people))throw 0;
   return{id:/^\w{3,20}$/.test(o.id)?o.id:uid(),title:S(o.title,60),...(o.st?{st:I(o.st,2)}:{}),people:A(o.people).map(p=>({id:/^\w{1,20}$/.test(p.id)?p.id:uid(),x:N(p.x),y:N(p.y),n:S(p.n,30),r:S(p.r,60),note:S(p.note,2000),f:[I(p.f?.[0],HAIR.length-1),I(p.f?.[1],3)],c:I(p.c,FILL.length-1),ep:E(p.ep),...(p.pr?{pr:I(p.pr,255)}:{}),...(p.sp?{sp:1}:{}),...(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.img)?{img:p.img}:{})})),
   ties:A(o.ties).filter(t=>Object.hasOwn(TIES,t.t)).map(t=>{const ch=A(t.ch).filter(c=>c&&Object.hasOwn(TIES,c.t)).slice(0,20).map(c=>({ep:E(c.ep),t:c.t,l:S(c.l,60),dir:I(c.dir,2),...(c.sp?{sp:1}:{})}));const n={id:/^\w{1,20}$/.test(t.id)?t.id:uid(),a:S(t.a,20),b:S(t.b,20),t:t.t,l:S(t.l,60),ep:E(t.ep),dir:I(t.dir,2),bx:N(t.bx),by:N(t.by),...(t.sp?{sp:1}:{}),...(ch.length?{ch}:{})};lineUp(n);return n}),
-  groups:A(o.groups).map(g=>({id:/^\w{1,20}$/.test(g.id)?g.id:uid(),x:N(g.x),y:N(g.y),w:Math.max(80,N(g.w,300)),h:Math.max(80,N(g.h,200)),n:S(g.n,30),c:I(g.c,1)}))}}
+  groups:A(o.groups).map(g=>({id:/^\w{1,20}$/.test(g.id)?g.id:uid(),x:N(g.x),y:N(g.y),w:Math.max(80,N(g.w,300)),h:Math.max(80,N(g.h,200)),n:S(g.n,30),c:I(g.c,GFILL.length-1)}))}}
 
 /* ---------- 상태와 저장 ---------- */
 const touch=matchMedia('(pointer:coarse)').matches,still0=matchMedia('(prefers-reduced-motion:reduce)');const KEY='hongyeon.v1';let store={cur:null,maps:[]},cur=null,sel=null,focus=null,ep=null,mode=null,hist=[],hi=-1,V={x:0,y:0,k:1},saveOk=true;
@@ -630,7 +631,7 @@ function panel(){const s=$('side'),o=item(sel),k=kind(sel);
     <div class="seg" id="steps" style="margin-top:12px">${steps(o).map((c,i)=>i||o.ch?`<button data-st="${i}" class="${i===ix?'on':''}" aria-pressed="${i===ix}">${epn(c.ep)}부터</button>`:'').join('')}${(o.ch||[]).length<20?`<button data-do="turn">+ 관계가 바뀌는 회차</button>`:''}</div>`+fld('fl','l',ix?'어떤 사이로 바뀌나요?':'어떤 사이인가요?',u.l,60,'첫사랑, 배다른 형제')+
     `<div class="lab">실 모양</div><div class="kind">${Object.keys(TIES).map(t=>`<button data-set="t" data-v="${t}" class="${u.t===t?'on':''}" aria-pressed="${u.t===t}">${TIES[t][0]}${tieSvg(t,170)}</button>`).join('')}</div><div class="lab">방향</div>${seg('dir',[[0,'없음'],[1,'한쪽'],[2,'서로']],u.dir)}${epf(u,ix?'몇 화부터 바뀌나요?':undefined)}${spf(u,o.ch?'저장한 그림에서 이 회차의 관계만 물음표로 바뀌어요.':'저장한 그림에서 이 관계가 물음표로 바뀌어요.')}
     <p class="hint" style="font-size:14px">실을 끌면 휘어져요. 서로 생각이 다르면 실을 하나 더 이어 보세요.</p><div class="acts">${ix?'<button data-do="unturn">이 변화만 지우기</button>':''}<button data-do="swap">방향 뒤집기</button>${o.bx||o.by?'<button data-do="flat">휜 정도 되돌리기</button>':''}<button data-do="del">${o.ch?'실 전체 삭제':'삭제'}</button></div>`}
-  else if(k==='g')s.innerHTML=head('무리')+fld('fn','n','무리 이름',o.n,30,'집안, 회사, 학교')+`<div class="lab">바탕색</div>${seg('c',[[0,'분홍'],[1,'살구']],o.c)}<p class="hint" style="font-size:14px">오른쪽 아래 모서리를 끌면 크기가 바뀌어요.</p><div class="acts"><button data-do="del">무리만 삭제</button></div>`;
+  else if(k==='g')s.innerHTML=head('무리')+fld('fn','n','무리 이름',o.n,30,'집안, 회사, 학교')+`<div class="lab">바탕색</div><div class="seg sw g4">${GFILL.map((c,i)=>`<button data-set="c" data-v="${i}" class="${o.c===i?'on':''}" style="background:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${o.c===i}"></button>`).join('')}</div><p class="hint" style="font-size:14px">오른쪽 아래 모서리를 끌면 크기가 바뀌어요.</p><div class="acts"><button data-do="del">무리만 삭제</button></div>`;
   else if(cur){s.innerHTML=head('인물 '+cur.people.length+'명')+`<button data-write="add" style="width:100%;background:#fbf2f1;font-size:15px;margin-bottom:10px">글로 적어 넣기</button><input class="f" id="q" type="search" placeholder="이름으로 찾기" aria-label="인물 찾기"><div class="list" id="plist" style="margin-top:10px"></div>`;list('')}}
 function list(q){const a=cur.people.filter(p=>(p.n+p.r+(p.note||'')).includes(q));$('plist').innerHTML=a.map(p=>`<button data-find="${esc(p.id)}">${p.img?`<img src="${esc(p.img)}" alt="" width="42" height="42" style="border-radius:var(--r)">`:faceSvg(...p.f,p.pr)}<span>${esc(p.n||'이름')}</span><small>${esc(p.r)}</small></button>`).join('')||`<p class="hint">${cur.people.length?'찾는 인물이 없어요.':'아직 인물이 없어요. 추가하면 여기에 모여요.'}</p>`}
 const side=$('side');let ct;
